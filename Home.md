@@ -5,33 +5,39 @@
 
 # Introduction
 
-The Internet Research Task Force (IRTF)が標準化したハイブリッド公開鍵暗号方式(HPKE)は、ECHやODoH、OHTTPなど既に複数の通信プロトコル仕様で採用されている。HPKE自体は通信プロトコルから独立しているため、今後は、通信プロトコルに限らず多様なアプリケーションにおけるEnd-to-End暗号の標準方式として広く活用されることが期待されている。
+この文書は、HPKEのKEMで用いる鍵情報をJWKあるいはCOSE Keyで表現するための拡張仕様を定義するものである。
+
+The Internet Research Task Force (IRTF)が標準化したハイブリッド公開鍵暗号方式(HPKE)は、既にECHやODoH、OHTTPなど複数の通信プロトコル仕様で採用されている。HPKE自体は通信プロトコルから独立しているため、通信プロトコルに限らず様々なアプリケーションでEnd-to-End暗号の標準方式として広く活用できるものである。
 
 HPKEにおいて、送信者は予め受信者がサポートするKEMとその公開鍵、サポートするKDFやAEADのアルゴリズム集合を知っておく必要がある。例えばECHでは、この情報をHpkeKeyConfigという構造体として定義している。この情報の共有方法は規格のアウトオブスコープになっているが、DNSのHTTPS RR等を介して送信者が予め取得しておくことを想定してる。
 
 この文書では、このECHにおけるHpkeKeyConfigに相当するHPKEの受信者情報を、COSE KeyおよびJSON Web Key(JWK)で表現する方法を定義する。具体的には、(1)鍵導出に利用できる既存のキータイプにHPKE受信者情報を定義するための鍵パラメータの定義と、(2)将来的に規定されるポスト量子公開鍵暗号のKEMも収容可能な汎用的なHPKEのためのキータイプの定義を行う。
 
-アプリケーション層での公開鍵共有方法として広く普及しているJWKおよびそのバイナリ表現であるCOSE KeyにHPKE関連情報を含められるようにすることで、Webアプリケーションでの公開鍵暗号の活用が促進されることが期待できる。
+アプリケーション層での公開鍵表現として広く普及しているJWKおよびそのバイナリ表現であるCOSE KeyにHPKE関連情報を含められるようにすることで、多種多様なWebアプリケーションや、リソースの制限されたデバイス向けのシステムでHPKEの利用を促進する。
 
 # Conventions and Definitions
 --
 
-# Common Key Parameters for HPKE KEM
+# Common Key Parameter for HPKE KEM
 
 HPKEの受信者情報を定義する以下の共通鍵パラメータを定義する。
 
-## Parameters for JWK
+## JWK Parameter
 
-### "kem" (KEM Identifier) Parameter
+JWK向けの鍵パラメータを定義する。
 
-### "kdfs" (Supported KDF identifiers) Parameter
+### "hkc": (HPKE KEM Key Configuration) Parameter
 
-### "aeads" (Supported AEAD identifiers) Parameter
+以下の3つの属性で構成されるオブジェクトを値に取る。
+- "kem": この鍵に関連付けられたKEM ID。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
+- "kdfs": サポートしているKDF IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
+- "aeads": サポートしているAEAD IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
 
-## Parameters for COSE_Key
+## COSE Key Common Parameter
 
+COSE_Key向けの鍵パラメータを定義する。
 
- 
+### 
 
 # Generic Key Type for HPKE KEM
 --
@@ -44,6 +50,56 @@ HPKEの受信者情報を定義する以下の共通鍵パラメータを定義�
 
 # Normative References
 --
+
+# Appendix A. Examples
+
+## A.1. JWK for DHKEM(X25519, KDF-SHA-256) Public Key with Key Type "OKP"
+
+```
+
+```
+
+## A.2. JWK for DHKEM(X25519, KDF-SHA-256) Private Key with Key Type "OKP"
+
+```
+
+```
+
+## A.3. JWK for DHKEM(X448, KDF-SHA-512) Public Key with Key Type "HPKE"
+
+```
+
+```
+
+## A.4. JWK for DHKEM(X448, KDF-SHA-512) Private Key with Key Type "HPKE"
+
+```
+
+```
+
+## A.5. COSE_Key for DHKEM(X25519, KDF-SHA-256) Public Key with Key Type "OKP"
+
+```
+
+```
+
+## A.6. COSE_Key for DHKEM(X25519, KDF-SHA-256) Private Key with Key Type "OKP"
+
+```
+
+```
+
+## A.7. COSE_Key for DHKEM(X448, KDF-SHA-512) Public Key with Key Type "HPKE"
+
+```
+
+```
+
+## A.8. COSE_Key for DHKEM(X448, KDF-SHA-512) Private Key with Key Type "HPKE"
+
+```
+
+```
 
 # References
 - https://www.rfc-editor.org/rfc/rfc8037
