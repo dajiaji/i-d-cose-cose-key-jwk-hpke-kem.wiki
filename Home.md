@@ -87,7 +87,26 @@ HPKE_Key_Configuration = [
 - etc.
 
 # Generic Key Type for HPKE KEM
---
+
+## Key Type "HPKE-KEM" for JWK
+
+HPKEのKEMに用いられる秘密鍵と公開鍵であることを表す新しい鍵タイプ(kty)値として"HPKE-KEM"を新たに定義する。
+この鍵タイプを持つ鍵は、以下のパラメータを持つ。
+
+- The parameter "kty" MUST be "HPKE-KEM".
+- The parameter "hkc" MUST be present and contains the HPKE Key Configuration defined in Section X.X.
+- The parameter "pub" MUST be present and contains the public key encoded using the base64url [RFC4648] encoding.
+- The parameter "priv" MUST be present if the key is private key and contains the private key encoded using the base64url [RFC4648] encoding. 
+
+## Key Type HPKE-KEM(T.B.D.) for COSE_Key
+
+HPKEのKEMに用いられる秘密鍵と公開鍵であることを表す新しいkty(1)値としてHPKE-KEM(T.B.D.)を新たに定義する。
+この鍵タイプを持つ鍵は、以下のパラメータを持つ。
+
+- The parameter kty(1) MUST be HPKE-KEM(T.B.D).
+- The parameter hkc(T.B.D.) MUST be present and contains the HPKE Key Configuration defined in Section X.X.
+- The parameter pub(T.B.D.) MUST be present and contains the public key encoded using the base64url [RFC4648] encoding.
+- The parameter priv(T.B.D.) MUST be present if the key is private key and contains the private key encoded using the base64url [RFC4648] encoding.
 
 # Security Considerations
 --
