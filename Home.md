@@ -39,8 +39,8 @@ JWK向けに新たに定義する鍵パラメータは以下の通りである�
     - "HPKE-v1-PSK"
     - "HPKE-v1-Auth"
     - "HPKE-v1-AuthPSK" 
-- "use": ...
-- "key_ops": ...
+- "use": この属性は指定すべきではない。指定する場合には、"enc"を指定しなければならない。
+- "key_ops": この属性は指定すべきではない。指定する場合には、"deriveKey"あるいは"deriveBit"、あるいは両方を指定しなければならない。
 - etc.
 
 ## COSE Key Common Parameter
@@ -78,12 +78,12 @@ HPKE_Key_Configuration = [
 
 既存の鍵パラメータをHPKE KEMのための鍵表現に利用する際の制約は以下のとおりである。
 
-- "alg": 以下のいずれかの値をとる。省略された場合には、"HPKE-v1-Base"として扱わなければならない。
+- alg(3): 以下のいずれかの値をとる。省略された場合には、"HPKE-v1-Base"として扱わなければならない。
   - HPKE-v1-Base (T.B.D.)
   - HPKE-v1-PSK (T.B.D.)
   - HPKE-v1-Auth (T.B.D.)
   - HPKE-v1-AuthPSK (T.B.D.)
-- "key_ops": ...
+- key_ops(4): この属性は指定すべきではない。指定する場合には、"deriveKey"あるいは"deriveBit"、あるいは両方を指定しなければならない。
 - etc.
 
 # Generic Key Type for HPKE KEM
