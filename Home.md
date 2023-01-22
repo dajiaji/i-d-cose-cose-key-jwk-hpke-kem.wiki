@@ -20,16 +20,28 @@ HPKEにおいて、送信者は予め受信者がサポートするKEMとその�
 
 # Common Key Parameter for HPKE KEM
 
-JWK および COSE_KeyのためのHPKE受信者情報を共通鍵パラメータとして定義する。鍵導出に利用できる鍵への追加属性として利用する。
+JWK および COSE_KeyのためのHPKE受信者情報を新たな共通鍵パラメータとして定義する。これを鍵導出に利用できる鍵への追加属性として利用する。
+加えて、既存の鍵パラメータの扱いについても規定する。
 
 ## JWK Parameter
 
-JWK向けの鍵パラメータを定義する。
+JWK向けに新たに定義する鍵パラメータは以下の通りである。
 
 - "hkc" (HPKE Key Configuration): このパラメータは、以下の3つの属性で構成されるオブジェクトを値として持つHPKE受信者情報を含む。HPKEのKEMで使うJWKは、このパラメータを含まなければならない。
   - "kem": この鍵に関連付けられたKEM ID。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
   - "kdfs": サポートしているKDF IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値の配列。
   - "aeads": サポートしているAEAD IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値の配列。
+
+既存の鍵パラメータをHPKE KEMのための鍵表現に利用する際の制約は以下のとおりである。
+
+- "alg": 以下のいずれかの値をとる。省略された場合には、"HPKE-v1-Base"として扱わなければならない。
+    - "HPKE-v1-Base"
+    - "HPKE-v1-PSK"
+    - "HPKE-v1-Auth"
+    - "HPKE-v1-AuthPSK" 
+- "use": ...
+- "key_ops": ...
+- etc.
 
 ## COSE Key Common Parameter
 
@@ -64,9 +76,15 @@ HPKE_Key_Configuration = [
    +---------+----------------+-------------+----------------------+
 ~~~
 
-### 
+既存の鍵パラメータをHPKE KEMのための鍵表現に利用する際の制約は以下のとおりである。
 
-
+- "alg": 以下のいずれかの値をとる。省略された場合には、"HPKE-v1-Base"として扱わなければならない。
+  - HPKE-v1-Base (T.B.D.)
+  - HPKE-v1-PSK (T.B.D.)
+  - HPKE-v1-Auth (T.B.D.)
+  - HPKE-v1-AuthPSK (T.B.D.)
+- "key_ops": ...
+- etc.
 
 # Generic Key Type for HPKE KEM
 --
