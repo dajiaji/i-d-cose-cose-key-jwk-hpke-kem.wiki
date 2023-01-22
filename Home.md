@@ -20,7 +20,7 @@ HPKEにおいて、送信者は予め受信者がサポートするKEMとその�
 
 # Common Key Parameter for HPKE KEM
 
-HPKEの受信者情報を定義する以下の共通鍵パラメータを定義する。
+JWK および COSE_KeyのためのHPKE受信者情報を共通鍵パラメータとして定義する。鍵導出に利用できる鍵への追加属性として利用する。
 
 ## JWK Parameter
 
@@ -38,6 +38,8 @@ JWK向けの鍵パラメータを定義する。
 COSE_Key向けの鍵パラメータを定義する。
 
 ### 
+
+
 
 # Generic Key Type for HPKE KEM
 --
