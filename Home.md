@@ -16,8 +16,22 @@ HPKEにおいて、送信者は予め受信者がサポートするKEMとその�
 # Conventions and Definitions
 --
 
-# Key Parameters for HPKE KEM
---
+# Common Key Parameters for HPKE KEM
+
+HPKEの受信者情報を定義する以下の共通鍵パラメータを定義する。
+
+## Parameters for JWK
+
+### "kem" (KEM Identifier) Parameter
+
+### "kdfs" (Supported KDF identifiers) Parameter
+
+### "aeads" (Supported AEAD identifiers) Parameter
+
+## Parameters for COSE_Key
+
+
+ 
 
 # Generic Key Type for HPKE KEM
 --
