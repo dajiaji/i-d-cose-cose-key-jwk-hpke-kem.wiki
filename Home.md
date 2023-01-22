@@ -26,16 +26,43 @@ JWK および COSE_KeyのためのHPKE受信者情報を共通鍵パラメータ
 
 JWK向けの鍵パラメータを定義する。
 
-### "hkc": (HPKE KEM Key Configuration) Parameter
-
-以下の3つの属性で構成されるオブジェクトを値に取る。
-- "kem": この鍵に関連付けられたKEM ID。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
-- "kdfs": サポートしているKDF IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
-- "aeads": サポートしているAEAD IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
+- "hkc" (HPKE Key Configuration): このパラメータは、以下の3つの属性で構成されるオブジェクトを値として持つHPKE受信者情報を含む。HPKEのKEMで使うJWKは、このパラメータを含まなければならない。
+  - "kem": この鍵に関連付けられたKEM ID。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値。
+  - "kdfs": サポートしているKDF IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値の配列。
+  - "aeads": サポートしているAEAD IDのリスト。HPKEのIANAレジストリに登録された2バイト長のunsigned integer値の配列。
 
 ## COSE Key Common Parameter
 
 COSE_Key向けの鍵パラメータを定義する。
+
+- hkc (HPKE Key Configuration): このパラメータは、上記JWKの"hkc"と同じ情報を含む以下のHPKE_Key_Configurationと名付けられた配列構造を値として持つ。The CDDL grammar describing the HPKE_Key_Configuration structure is:
+
+~~~
+HPKE_Key_Configuration = [
+    kem: uint,              ; KEM identifier
+    kdfs: uint / [+uint],   ; KDF identifiers
+    aeads: uint / [+uint],  ; AEAD identifiers
+]
+~~~
+
+~~~
+   +---------+----------------+-------------+----------------------+
+   | Name    | CBOR Type      | Value       | Description          |
+   |         |                | Registry    |                      |
+   +---------+----------------+-------------+----------------------+
+   | kem     | uint           | HPKE KEM    | The KEM identifier   |
+   |         |                | Identifiers | bound to the key     |
+   |         |                |             |                      |
+   | kdfs    | uint / [+uint] | HPKE KDF    | The KDF identifiers  |
+   |         |                | Identifiers | supported by the     |
+   |         |                |             | recipient            |
+   |         |                |             |                      |
+   | aeads   | uint / [+uint] | HPKE AEAD   | The AEAD identifiers |
+   |         |                | Identifiers | supported by the     |
+   |         |                |             | recipient            |
+   |         |                |             |                      |
+   +---------+----------------+-------------+----------------------+
+~~~
 
 ### 
 
